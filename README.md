@@ -23,6 +23,10 @@ The shared `simulator` runs a discrete time-step loop where every traveler has a
 - **System age** — total simulated time until everyone reaches their destination
 - **Average time taken per person** — the headline metric for comparing the two algorithms
 
+![Two maps of the same nine-junction network. Planned once, 118 crossings use the direct road from 1 to 4 while 780 and 803 crowd the two roads through junction 7, and the average trip is 113.7 ticks. Re-planned at every junction, the crossings are 487, 411 and 434, and the average trip is 80.7 ticks.](docs/images/route-choice.png)
+
+*Line width is the number of crossings, both directions added. A road costs its empty time plus one tick for every traveller on it in that direction, so a crowded short road can lose to an empty long one. Counted by running `simulator` on `test_graphs/graph6.csv` with the 2,000 trips in `test_persons/people6.csv`; no trip uses roads 7–8, 8–9 or 9–7.*
+
 In the bundled demos, **Better Google Maps consistently achieves a lower average travel time per person** because it adapts to live congestion instead of blindly following a static route.
 
 
@@ -172,6 +176,14 @@ start_node,end_node
 
 - **Lower average time per person = better.**
 - Because `better_google_maps` re-optimizes whenever a road segment finishes, it naturally avoids edges that other travelers have just congested. Over many travelers this typically reduces total system age and mean commute time compared to the static `google_maps` approach.
+
+  ![Average trip in simulation ticks for the four bundled networks, planned once against re-planned: graph7 290.4 and 281.2, graph5 225.8 and 193.1, graph6 113.7 and 80.7, Mumbai 118.4 and 81.3.](docs/images/average-trip.png)
+
+  *Averages from running both algorithms on the CSV files in `test_graphs/` and `test_persons/`. Mumbai is the cached `google_graph_detailed.txt`, where Google supplied the step times and the connecting roads have random costs of 1 to 9; all 100 trips there share one start and one end.*
+
+  ![Map of the 75 junctions in graph7.csv as three districts joined by only three roads. Trips inside one district fall from 78.8 to 63.5 ticks on average, 19.4 percent. Trips between districts fall from 392.3 to 386.0, 1.6 percent.](docs/images/three-districts.png)
+
+  *Why the gain on `graph7.csv` is small: two thirds of the 5,000 trips in `people7.csv` must use one of three link roads, and re-planning cannot add a fourth. Line width is crossings in the re-planned run. The CSV has no coordinates, so junction positions are schematic.*
 - Try swapping graph files (`graph7.csv`, `graph5.csv`, etc.) and person files to experiment with different city sizes and densities.
 
 ---
